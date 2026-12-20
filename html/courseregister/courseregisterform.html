@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anmeldeformular für Kurse">
+  <title>Discount Programmierschule</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/css/bootstrap.min.css"
+    integrity="sha512-Ez0cGzNzHR1tYAv56860NLspgUGuQw16GiOOp/I2LuTmpSK9xDXlgJz3XN4cnpXWDmkNBKXR/VDMTCnAaEooxA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- suppress error https://stackoverflow.com/questions/31075893/im-getting-favicon-ico-error -->
+  <link rel="shortcut icon" href="#">
+
+  <!-- Custom styles for this template -->
+  <!-- <link href="css/navbar-top.css" rel="stylesheet"> -->
+
+  <!-- <script src="js/discount-navbar-script.js"></script> -->
+</head>
+
+<body>
+  <!-- <nav class="discount-navbar"></nav> -->
+
+  <div class="container-fluid mt-3">
+    <!-- title row -->
+    <div class="row mt-3">
+      <div class="col-md-2 p-3"><img src="../pics/bps_logo_small.png" id="logo" alt="logo"></div>
+      <div class="col-md-8 p-3 ">
+        <h1>Anmeldeformular für Kurse</h1>
+      </div>
+      <div class="col-md-2 p-3 "></div>
+    </div>
+
+    <!-- content row -->
+    <div class="row mt-3">
+      <div class="col-md-2 p-3">
+        <h3></h3>
+      </div>
+      <div class="col-md-4 p-3 ">
+        <form id="form" method="post">
+
+          <select class="form-select mb-3" id="kursSelector" name="kursSelector"  aria-label="Default select example">
+            <option disabled selected value="unselected">Auswahl</option>            
+            <option value="IN">Info Veranstaltung</option>
+            <option value="EI">Einstieg in die Programmierung</option>
+            <option value="JS">JavaScript</option>
+            <option value="PY1">Python</option>
+            <option value="CS1">C# Teil 1</option>
+            <option value="CS2">C# Teil 2</option>
+          </select>          
+
+          <!-- Date -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="startDate">Datum *</label>
+            <input type="text" id="startDate" name="startDate" class="form-control" placeholder="Datum im Format: 16.08.2024" value="" maxlength="10" />
+          </div>
+
+          <!-- Name -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="name">Name *</label>
+            <input type="text" id="name" name="name" class="form-control" maxlength="40" />
+          </div>
+
+          <!-- First Name -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="firstName">Vorname *</label>
+            <input type="text" id="firstName" name="firstName" class="form-control" maxlength="40" />
+          </div>
+
+          <!-- Strasse und Hausnummer -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="street">Strasse und Hausnummer *</label>
+            <input type="text" id="street" name="street" class="form-control" maxlength="60"/>
+          </div>
+
+          <!-- PLZ -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="plz">PLZ *</label>
+            <input type="text" id="plz" name="plz" class="form-control" maxlength="4"/>
+          </div>
+
+          <!-- Ort -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="ort">Ort *</label>
+            <input type="text" id="ort" name="ort" class="form-control" maxlength="30"/>
+          </div>
+
+          <!-- email -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="email">email *</label>
+            <input type="email" id="email" name="email" class="form-control" maxlength="70"/>
+          </div>
+
+          <!-- tel -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="tel">Telefon</label>
+            <input type="text" id="tel" name="tel" class="form-control" maxlength="20" />
+          </div>
+
+          <!-- Bemerkungen -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="remarks">Bemerkungen</label>
+            <textarea rows="3" id="remarks" name="remarks" class="form-control" maxlength="600"></textarea>
+          </div>
+
+          <!-- berechnung -->
+          <div class="form-outline mb-2">
+            <label class="form-label" for="berechnung">Berechnung: Welche Zahl muss zu <span id="summand">5</span> addiert werden um <span id="summe">10</span> zu erhalten?</label>
+            <input type="text" id="berechnung" name="berechnung" class="form-control" maxlength="20" />
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" id="submit" class="btn btn-primary btn-block mt-3">Anmelden</button>
+        </form>
+      </div>
+      <div class="col-md-6 p-3 "></div>
+    </div>
+
+
+    <!-- <script src="../assets/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/js/bootstrap.bundle.min.js"
+      integrity="sha512-sH8JPhKJUeA9PWk3eOcOl8U+lfZTgtBXD41q6cO/slwxGHCxKcW45K4oPCUhHG7NMB4mbKEddVmPuTXtpbCbFA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+      </script>
+
+
+    <script>
+
+      // fill course id an start date
+      const urlParams = new URLSearchParams(window.location.search);
+      const courseId = urlParams.get("courseId");
+      const courseStartDate = urlParams.get("courseStartDate");
+      var form = document.getElementById("form");
+      var kursSelector = document.getElementById("kursSelector");
+      var startDate = document.getElementById("startDate");
+      var berechnung = document.getElementById("berechnung");
+      var summand = document.getElementById("summand");
+      var summe = document.getElementById("summe");
+      var correctAnswer = 0;
+      var btnSubmit = document.getElementById("submit");
+
+      function generateQuestion() {
+        var a = Math.floor(Math.random() * 9) + 1;
+        var b = Math.floor(Math.random() * 9) + 1;
+        correctAnswer = b;
+        summand.textContent = a;
+        summe.textContent = a + b;
+      }
+
+      generateQuestion();
+
+      if (!! courseId && !! courseStartDate) {
+        kursSelector.value = courseId;
+        startDate.value = courseStartDate;
+      }
+
+      // var startDate = document.getElementById("startDate");
+      startDate.addEventListener("keyup", startDateKeyUpHandler);
+
+      function startDateKeyUpHandler() {
+        var date = startDate.value.trim();
+
+        if (date.length >= 1) {
+          var match = date.match(/\d{2}\.\d{2}\.\d{4}/);
+          if (match) {
+            startDate.setAttribute("class", "form-control");
+          }
+          else {
+            startDate.setAttribute("class", "form-control border-danger");
+          }
+        }
+        else {
+          startDate.setAttribute("class", "form-control");
+        }
+      }
+
+      function validateForm() {
+        console.log("submit");
+
+        // validate kurs selection
+        var kursSelector = document.getElementById("kursSelector");
+        if (kursSelector.value == "unselected") {
+          kursSelector.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          kursSelector.setAttribute("class", "form-control");
+        }
+
+        // validate start date
+        var date = startDate.value.trim();
+        var match = date.match(/\d{2}\.\d{2}\.\d{4}/);
+        if (!match) {
+          startDate.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          startDate.setAttribute("class", "form-control");
+        }
+
+        // validate name
+        var name = document.getElementById("name");
+        if (name.value.length < 3) {
+          name.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          name.setAttribute("class", "form-control");
+        }
+
+        // validate first name
+        var firstName = document.getElementById("firstName");
+        if (firstName.value.length < 3) {
+          firstName.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          firstName.setAttribute("class", "form-control");
+        }
+
+        // validate street
+        var street = document.getElementById("street");
+        if (street.value.length < 6) {
+          street.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          street.setAttribute("class", "form-control");
+        }
+
+        // validate plz
+        var plz = document.getElementById("plz");
+        if (plz.value.length < 4) {
+          plz.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          plz.setAttribute("class", "form-control");
+        }
+
+        // validate ort
+        var ort = document.getElementById("ort");
+        if (ort.value.length < 3) {
+          ort.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          ort.setAttribute("class", "form-control");
+        }
+
+        // validate email
+        var email = document.getElementById("email");
+        var match = email.value.trim().match(/[\w-\.]+@([\w-]+\.)+[\w-]{2,6}/);
+        if (!match) {
+          email.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          email.setAttribute("class", "form-control");
+        }
+
+        // validate berechnung
+        if (berechnung.value.trim() !== String(correctAnswer)) {
+          berechnung.setAttribute("class", "form-control border-danger");
+          alert("Die Antwort auf die Rechenaufgabe ist falsch. Bitte versuchen Sie es erneut.");
+          generateQuestion();
+          berechnung.value = "";
+          berechnung.focus();
+          return false;
+        }
+        else {
+          berechnung.setAttribute("class", "form-control");
+        }
+
+        return true;
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        if (!validateForm()) {
+          return;
+        }
+
+        var formData = new FormData(form);
+        var selectedCourseText = kursSelector.options[kursSelector.selectedIndex].text;
+        formData.set("kursSelector", selectedCourseText);
+        formData.append("access_key", "94a5cfda-2e7b-4ecd-ba73-dc5c57a4e68d");
+        formData.append("subject", "Anmeldung zum Kurs");
+
+        var originalText = btnSubmit.textContent;
+        btnSubmit.textContent = "Senden...";
+        btnSubmit.disabled = true;
+
+        try {
+          var response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+          });
+
+          var data = await response.json();
+
+          if (response.ok) {
+            alert("Erfolg! Das Formular wurde gesendet.");
+            form.reset();
+            generateQuestion();
+          }
+          else {
+            alert("Fehler: " + data.message);
+          }
+        }
+        catch (error) {
+          alert("Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.");
+        }
+        finally {
+          btnSubmit.textContent = originalText;
+          btnSubmit.disabled = false;
+        }
+      });
+
+    </script>
+</body>
+
+</html>

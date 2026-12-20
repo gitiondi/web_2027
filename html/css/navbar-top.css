@@ -1,0 +1,19 @@
+/* Modify the background color */
+.navbar-custom {
+  background-color: lightgray;
+}
+
+
+/* color range #ccffff #000066 */
+
+/* Modify brand and text color */
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-text {
+  color: #6680b2;
+}
+
+/* Modify active brand and text color */
+.navbar-custom .navbar-brand.active,
+.navbar-custom .navbar-text.active {
+  color: #141a75;
+}

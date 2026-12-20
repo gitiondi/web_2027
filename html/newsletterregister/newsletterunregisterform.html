@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abmeldeformular für den Newsletter">
+  <title>Unregister form</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/css/bootstrap.min.css"
+    integrity="sha512-Ez0cGzNzHR1tYAv56860NLspgUGuQw16GiOOp/I2LuTmpSK9xDXlgJz3XN4cnpXWDmkNBKXR/VDMTCnAaEooxA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- suppress error https://stackoverflow.com/questions/31075893/im-getting-favicon-ico-error -->
+  <link rel="shortcut icon" href="#">
+
+  <!-- Custom styles for this template -->
+  <!-- <link href="css/navbar-top.css" rel="stylesheet"> -->
+
+  <!-- <script src="js/discount-navbar-script.js"></script> -->
+</head>
+
+<body>
+  <!-- <nav class="discount-navbar"></nav> -->
+
+  <div class="container-fluid mt-3">
+    <!-- title row -->
+    <div class="row mt-3">
+      <div class="col-md-2 p-3"><img src="/../pics/bps_logo_small.png" id="logo" alt="logo"></div>
+      <div class="col-md-8 p-3 ">
+        <h1>Abmeldeformular für den Newsletter</h1>
+      </div>
+      <div class="col-md-2 p-3 "></div>
+    </div>
+
+    <!-- content row -->
+    <div class="row mt-3">
+      <div class="col-md-2 p-3">
+        <h3></h3>
+      </div>
+      <div class="col-md-4 p-3 ">
+        <form action="processunregister.php" method="post">
+
+          Vorübergehend deaktiviert. Die Funktion wurde übermässig für zweckentfremdete Operationen verwendet.<br>
+          <br>
+          Bei Interesse bitte ich um Kontaktaufnahme gemäss den Informationen auf der Startseite.
+
+          <!-- email -->
+          <!-- <div class="form-outline mb-2">
+            <label class="form-label" for="email">email *</label>
+            <input type="email" id="email" name="email" class="form-control" maxlength="70"/>
+          </div> -->
+
+          <!-- Submit button -->
+          <!-- <button type="submit" id="submit" class="btn btn-primary btn-block mt-3">Anmelden</button> -->
+        </form>
+      </div>
+      <div class="col-md-6 p-3 "></div>
+    </div>
+
+
+    <!-- <script src="../assets/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.1/js/bootstrap.bundle.min.js"
+      integrity="sha512-sH8JPhKJUeA9PWk3eOcOl8U+lfZTgtBXD41q6cO/slwxGHCxKcW45K4oPCUhHG7NMB4mbKEddVmPuTXtpbCbFA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+      </script>
+
+
+    <script>
+
+      var btnSubmit = document.getElementById("submit");
+      btnSubmit.onclick = function () {
+        console.log("submit");
+
+        // validate email
+        var email = document.getElementById("email");
+        var match = email.value.trim().match(/[\w-\.]+@([\w-]+\.)+[\w-]{2,6}/);
+        if (!match) {
+          email.setAttribute("class", "form-control border-danger");
+          return false;
+        }
+        else {
+          email.setAttribute("class", "form-control");
+        }
+
+        return true;
+      }
+
+    </script>
+</body>
+
+</html>

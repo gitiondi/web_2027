@@ -1,0 +1,11 @@
+New Keyboard Shortcut in Visual Studio Code:
+Ctrl + Shift + E -> Focus to Explorer View and back
+https://adamtuttle.codes/blog/2024/navigating-vscode-file-explorer-without-mouse/
+
+---
+
+py make_dates.py | clip
+
+---
+
+Info SA 24.10.2026 -> 09.01.2027

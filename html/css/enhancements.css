@@ -1,0 +1,9 @@
+.accordion-button:not(.collapsed) {
+    color: #141a75;
+    background-color: whitesmoke;
+}
+
+.accordion-button.collapsed {
+    color: #141a75;
+    background-color: whitesmoke;
+}

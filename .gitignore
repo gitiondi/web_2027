@@ -1,0 +1,16 @@
+# Local editor settings
+.vscode/
+
+# Python virtual environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
